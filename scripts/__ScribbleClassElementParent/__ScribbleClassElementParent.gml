@@ -165,34 +165,7 @@ function __ScribbleClassElementParent(_text) constructor
     /// @param font
     static font = function(_font)
     {
-        if (is_string(_font))
-        {
-            var _fontName = _font;
-        }
-        else if (is_handle(_font))
-        {
-            if (asset_get_type(_font) == asset_font)
-            {
-                var _fontName = font_get_name(_font);
-            }
-            else if (asset_get_type(_font) == asset_sprite)
-            {
-                var _fontName = sprite_get_name(_font);
-            }
-            else
-            {
-                __ScribbleError("You may only set a font using one of the following:\n- Font name as a string\n- Font handle\n- Sprite name as a string (if it has been used to create a spritefont)\n- Sprite handle (if it has been used to create a spritefont)");
-            }
-        }
-        else if (_font == undefined)
-        {
-            return self;
-        }
-        else
-        {
-            __ScribbleError("Fonts should be specified using their name as a string\nUse <undefined> to not set a new font");
-        }
-        
+        var _fontName = __ScribbleEnsureFontName(_font);
         if (_fontName != __startingFont)
         {
             __modelDirty = true;

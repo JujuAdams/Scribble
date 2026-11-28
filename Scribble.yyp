@@ -367,6 +367,7 @@
     {"id":{"name":"__ScribbleConvertVAlignName","path":"scripts/__ScribbleConvertVAlignName/__ScribbleConvertVAlignName.yy",},},
     {"id":{"name":"__ScribbleDrawCycle","path":"scripts/__ScribbleDrawCycle/__ScribbleDrawCycle.yy",},},
     {"id":{"name":"__ScribbleEnsureCycleSurface","path":"scripts/__ScribbleEnsureCycleSurface/__ScribbleEnsureCycleSurface.yy",},},
+    {"id":{"name":"__ScribbleEnsureFontName","path":"scripts/__ScribbleEnsureFontName/__ScribbleEnsureFontName.yy",},},
     {"id":{"name":"__ScribbleError","path":"scripts/__ScribbleError/__ScribbleError.yy",},},
     {"id":{"name":"__ScribbleFontAddAllFromBundle","path":"scripts/__ScribbleFontAddAllFromBundle/__ScribbleFontAddAllFromBundle.yy",},},
     {"id":{"name":"__ScribbleFontAddFromBundle","path":"scripts/__ScribbleFontAddFromBundle/__ScribbleFontAddFromBundle.yy",},},

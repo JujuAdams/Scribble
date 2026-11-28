@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"__ScribbleEnsureFontName",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"__ScribbleEnsureFontName",
+  "parent":{
+    "name":"(System)",
+    "path":"folders/Scribble/(System).yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
