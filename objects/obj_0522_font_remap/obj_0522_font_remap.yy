@@ -1,12 +1,13 @@
 {
   "$GMObject":"",
-  "%Name":"obj_test_font_remap",
+  "%Name":"obj_0522_font_remap",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":8,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"obj_test_font_remap",
+  "name":"obj_0522_font_remap",
   "overriddenProperties":[],
   "parent":{
     "name":"0500 - Fonts",
