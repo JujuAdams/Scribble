@@ -122,7 +122,7 @@ function __ScribbleClassElementParent(_text) constructor
     __sdfShadowColor    = SCRIBBLE_DEFAULT_SHADOW_COLOR;
     __sdfShadowAlpha    = SCRIBBLE_DEFAULT_SHADOW_ALPHA;
     __sdfShadowXOffset  = SCRIBBLE_DEFAULT_SHADOW_X_OFFSET;
-    __sdfShadowYOffset  = SCRIBBLE_DEFAULT_SHADOW_Y_OFFSEST;
+    __sdfShadowYOffset  = SCRIBBLE_DEFAULT_SHADOW_Y_OFFSET;
     __sdfShadowSoftness = SCRIBBLE_DEFAULT_SHADOW_SOFTNESS;
     
     __sdfOutlineColor     = SCRIBBLE_DEFAULT_OUTLINE_COLOR;
