@@ -29,7 +29,7 @@ function scribble_font_set_remap(_originalFont, _remapFont)
         if (__remap != _remapFont)
         {
             __remap = _remapFont;
-            scribble_flush_everything();
+            scribble_refresh_everything();
         }
     }
 }
