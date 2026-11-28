@@ -1,6 +1,6 @@
 // Feather disable all
 
-/// Makes a duplicate
+/// Makes a duplicate of a font. Any font may be specified, including fonts added via the IDE.
 /// 
 /// @param oldFont
 /// @param newFontName
