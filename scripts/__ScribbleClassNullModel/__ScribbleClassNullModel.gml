@@ -33,6 +33,7 @@ function __ScribbleClassNullModel() constructor
     
     static __Draw = function() {}
     static __Freeze = function() {}
+    static __Flush = function() {}
     
     static __GetGlyphData = function()
     {

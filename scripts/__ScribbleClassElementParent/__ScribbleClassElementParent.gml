@@ -13,7 +13,7 @@ function __ScribbleClassElementParent(_text) constructor
     __flushed = false;
     
     __modelDirty = true;
-    __model = undefined;
+    __model = _system.__nullModel;
     __lastDrawn = _system.__frames;
     
     
@@ -1952,7 +1952,14 @@ function __ScribbleClassElementParent(_text) constructor
             return _array;
         })();
         
-        if (__EnsureModel().__hasCycle)
+        var _model = __EnsureModel();
+        
+        if (_model == undefined)
+        {
+            __EnsureModel();
+        }
+        
+        if (_model.__hasCycle)
         {
             texture_set_stage(_u_sCycle, surface_get_texture(__ScribbleEnsureCycleSurface()));
             gpu_set_tex_filter_ext(_u_sCycle, true);

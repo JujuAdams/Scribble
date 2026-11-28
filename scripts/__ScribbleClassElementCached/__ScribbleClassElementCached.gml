@@ -12,7 +12,7 @@ function __ScribbleClassElementCached(_text, _uniqueID) : __ScribbleClassElement
     {
         __cacheName = ((_uniqueID == undefined)? SCRIBBLE_DEFAULT_UNIQUE_ID : (string(_uniqueID) + ":")) + _text;
         __flushed   = false;
-        __model     = undefined;
+        __model     = __ScribbleSystem().__nullModel;
         __inCache   = false;
         
         
@@ -27,7 +27,7 @@ function __ScribbleClassElementCached(_text, _uniqueID) : __ScribbleClassElement
             if (is_struct(__model))
             {
                 __model.__Flush();
-                __model = undefined;
+                __model = __ScribbleSystem().__nullModel;
             }
             
             __RemoveFromCache();

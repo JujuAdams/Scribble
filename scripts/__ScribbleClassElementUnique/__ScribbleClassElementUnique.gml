@@ -8,7 +8,7 @@ function __ScribbleClassElementUnique(_string) : __ScribbleClassElementParent(_s
     with(__weakRef)
     {
         __flushed = false;
-        __model   = undefined;
+        __model   = __ScribbleSystem().__nullModel;
         
         
         
@@ -22,7 +22,7 @@ function __ScribbleClassElementUnique(_string) : __ScribbleClassElementParent(_s
             if (is_struct(__model))
             {
                 __model.__Flush();
-                __model = undefined;
+                __model = __ScribbleSystem().__nullModel;
             }
             
             //Set as flushed
