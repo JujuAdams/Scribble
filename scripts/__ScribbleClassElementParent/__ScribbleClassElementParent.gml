@@ -119,15 +119,15 @@ function __ScribbleClassElementParent(_text) constructor
     __paddingR = 0;
     __paddingB = 0;
     
-    __sdfShadowColor    = c_black;
-    __sdfShadowAlpha    = 0.0;
-    __sdfShadowXOffset  = 0;
-    __sdfShadowYOffset  = 0;
-    __sdfShadowSoftness = 0;
+    __sdfShadowColor    = SCRIBBLE_DEFAULT_SHADOW_COLOR;
+    __sdfShadowAlpha    = SCRIBBLE_DEFAULT_SHADOW_ALPHA;
+    __sdfShadowXOffset  = SCRIBBLE_DEFAULT_SHADOW_X_OFFSET;
+    __sdfShadowYOffset  = SCRIBBLE_DEFAULT_SHADOW_Y_OFFSEST;
+    __sdfShadowSoftness = SCRIBBLE_DEFAULT_SHADOW_SOFTNESS;
     
-    __sdfOutlineColor     = c_black;
-    __sdfOutlineAlpha     = 0;
-    __sdfOutlineThickness = 0.0;
+    __sdfOutlineColor     = SCRIBBLE_DEFAULT_OUTLINE_COLOR;
+    __sdfOutlineAlpha     = SCRIBBLE_DEFAULT_OUTLINE_ALPHA;
+    __sdfOutlineThickness = SCRIBBLE_DEFAULT_OUTLINE_THICKNESS;
     
     __bidiHint = undefined;
     
@@ -1438,7 +1438,7 @@ function __ScribbleClassElementParent(_text) constructor
     static shadow = function(_color, _alpha)
     {
         __sdfShadowColor    = _color;
-        __sdfShadowAlpha    = _alpha;
+        __sdfShadowAlpha    = clamp(_alpha, 0, 1);
         __sdfShadowXOffset  = 0;
         __sdfShadowYOffset  = 0;
         __sdfShadowSoftness = 0;
@@ -1449,7 +1449,7 @@ function __ScribbleClassElementParent(_text) constructor
     static outline = function(_color, _alpha = 1)
     {
         __sdfOutlineColor     = _color;
-        __sdfOutlineAlpha     = _alpha;
+        __sdfOutlineAlpha     = clamp(_alpha, 0, 1);
         __sdfOutlineThickness = 0;
         
         return self;
@@ -1464,9 +1464,9 @@ function __ScribbleClassElementParent(_text) constructor
     static sdf_shadow = function(_color, _alpha, _xOffset, _yOffset, _softness = 0.25)
     {
         __sdfShadowColor    = _color;
-        __sdfShadowAlpha    = _alpha;
-        __sdfShadowXOffset  = _xOffset;
-        __sdfShadowYOffset  = _yOffset;
+        __sdfShadowAlpha    = clamp(_alpha, 0, 1);
+        __sdfShadowXOffset  = (_alpha <= 0)? 0 : _xOffset;
+        __sdfShadowYOffset  = (_alpha <= 0)? 0 : _yOffset;
         __sdfShadowSoftness = max(0, _softness);
         
         return self;
@@ -1475,7 +1475,7 @@ function __ScribbleClassElementParent(_text) constructor
     static sdf_outline = function(_color, _thickness, _alpha = 1)
     {
         __sdfOutlineColor     = _color;
-        __sdfOutlineAlpha     = _alpha;
+        __sdfOutlineAlpha     = clamp(_alpha, 0, 1);
         __sdfOutlineThickness = _thickness;
         
         return self;
