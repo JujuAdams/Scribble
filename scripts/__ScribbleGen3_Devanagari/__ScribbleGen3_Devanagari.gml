@@ -128,7 +128,10 @@ function __ScribbleGen3_Devanagari()
         var _char = _glyphGrid[# _i, __SCRIBBLE_GEN_GLYPH_UNICODE];
         if (_char == ord("ि"))
         {
-            var _j = _i - 1;
+            var _oldPos = _i;
+            var _newPos = _i-1;
+            
+            var _j = _newPos - 1;
             while(_j >= 0)
             {
                 var _prevChar = _glyphGrid[# _j, __SCRIBBLE_GEN_GLYPH_UNICODE];
@@ -136,12 +139,13 @@ function __ScribbleGen3_Devanagari()
                 {
                     //If we find a virama behind us keep tracking backwards
                     //We go two indexes backwards because virama (should) always follows another character
+                    _newPos = _j-1;
                     _j -= 2;
                 }
                 else if (_prevChar == 0x093C) 
                 {
-                    //Move behind a nukta too
-                    _j -= 1;
+                    //Skip over nukta
+                    --_j;
                 }
                 else
                 {
@@ -150,14 +154,14 @@ function __ScribbleGen3_Devanagari()
             }
             
             //Copy everything from the start of the subtring (where ि  will go) to the end (which is where ि  currently is)
-            ds_grid_set_grid_region(_tempGrid, _glyphGrid, _j, 0, _i-1, __SCRIBBLE_GEN_GLYPH_SIZE, 0, 0);
+            ds_grid_set_grid_region(_tempGrid, _glyphGrid, _newPos, 0, _oldPos-1, __SCRIBBLE_GEN_GLYPH_SIZE, 0, 0);
             
             //Then copy that back into the glyph grid, but one character forwards
-            ds_grid_set_grid_region(_glyphGrid, _tempGrid, 0, 0, _i-1 - _j, __SCRIBBLE_GEN_GLYPH_SIZE, _j+1, 0);
+            ds_grid_set_grid_region(_glyphGrid, _tempGrid, 0, 0, _oldPos-1 - _newPos, __SCRIBBLE_GEN_GLYPH_SIZE, _newPos+1, 0);
             
             //Insert ि  (encoded in Krutidev as f) into its new position
-            _glyphGrid[# _j, __SCRIBBLE_GEN_GLYPH_UNICODE      ] = __SCRIBBLE_DEVANAGARI_OFFSET + ord("f");
-            _glyphGrid[# _j, __SCRIBBLE_GEN_GLYPH_CONTROL_COUNT] = _glyphGrid[# _j+1, __SCRIBBLE_GEN_GLYPH_CONTROL_COUNT];
+            _glyphGrid[# _newPos, __SCRIBBLE_GEN_GLYPH_UNICODE      ] = __SCRIBBLE_DEVANAGARI_OFFSET + ord("f");
+            _glyphGrid[# _newPos, __SCRIBBLE_GEN_GLYPH_CONTROL_COUNT] = _glyphGrid[# _newPos+1, __SCRIBBLE_GEN_GLYPH_CONTROL_COUNT];
         }
         
         ++_i;
