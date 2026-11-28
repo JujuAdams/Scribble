@@ -24,7 +24,9 @@ It supports[scale,2][spr_sprite_font_outlined] in-line font changes (and spritef
 Other examples and test cases in this project file will show you what else Scribble can do including an in-built typewriter, the events system, SDF fonts, and more!";
 
 element = scribble_unique(_string)
-.wrap(850)
+.max_size(850)
+.layout_wrap()
 .shadow(c_black, 1)
-.in(0.8, 60)
-.typist_ease(SCRIBBLE_EASE_ELASTIC, 0, -25, 1, 1, 0, 0.1);
+.typist_options({ speed: 0.8, smoothness: 60 })
+.typist_ease(SCRIBBLE_EASE_ELASTIC, 0, -25, 1, 1, 0, 0.1)
+.typist_start();
