@@ -66,6 +66,7 @@ function __ScribbleSystem(_calledFromInitialize = false)
         
         try
         {
+            //TODO - Time sources are slow when many are running. Centralize into one time source
             time_source_start(time_source_create(time_source_global, 1, time_source_units_frames, function()
             {
                 static _windowHasFocus = undefined;

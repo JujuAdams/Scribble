@@ -205,6 +205,7 @@ function scribble_font_add(_scribbleName, _path, _inputSize, _sdf = false, _inpu
         draw_clear_alpha(c_white, 0);
         surface_reset_target();
         
+        //TODO - Time sources are slow when many are running. Centralize into one time source
         __dynTimeSource = time_source_create(time_source_global, 1, time_source_units_frames, function()
         {
             var _dynCleanUpIndex = __dynCleanUpIndex++;

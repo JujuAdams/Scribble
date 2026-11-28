@@ -12,6 +12,7 @@ function __ScribbleGen11_DynamicMacros()
         __timeSource: undefined,
     };
     
+    //TODO - Time sources are slow when many are running. Centralize into one time source
     _scope.__timeSource = time_source_create(time_source_global, 1, time_source_units_frames, method(_scope,
     function()
     {

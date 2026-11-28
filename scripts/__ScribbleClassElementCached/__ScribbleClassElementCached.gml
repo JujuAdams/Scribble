@@ -105,6 +105,7 @@ function __ScribbleClassElementCached(_text, _uniqueID) : __ScribbleClassElement
         __AddToCache();
         array_push(__ScribbleSystem().__elementWeakArray, self);
         
+        //TODO - Time sources are slow when many are running. Centralize into one time source
         __gcTimeSource = time_source_create(time_source_global, __ScribbleRandomRange(__SCRIBBLE_ELEMENT_SELFCHECK_MIN, __SCRIBBLE_ELEMENT_SELFCHECK_MAX), time_source_units_seconds,
                                             function()
                                             {
