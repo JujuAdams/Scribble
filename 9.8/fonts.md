@@ -325,7 +325,11 @@ If there is no kerning offset defined for the given pair of characters (either s
 |`smooth`        |boolean |Whether or not to interpolate the shadow. Set to `false` for pixel fonts, set to `true` for anti-aliased fonts|
 |`[textureSize]` |integer |Size of the texture to use. Defaults to 2048x2048                                                             |
 
-`scribble_font_bake_outline_and_shadow()` creates a new font using a source font. The new font will include a drop shadow with the given displacement and will include an outline based on one of the following modes:
+`scribble_font_bake_outline_and_shadow()` creates a new font using a source font.
+
+!> You should only call this function once per new baked font. Repeated calls to recreate a baked font will cause an error to occur.
+
+The new font will include a drop shadow with the given displacement and will include an outline based on one of the following modes:
 
 |Mode              |                                                    |
 |------------------|----------------------------------------------------|
@@ -357,6 +361,8 @@ You can change the colour of the outline by using the `.outline()` text element 
 |`[textureSize]`  |integer |Size of the texture to use. Defaults to 2048x2048                                  |
 
 `scribble_bake_shader()` creates a new font using a source font. The source font is rendered to a surface, then passed through the given shader using whatever uniforms that have been set for that shader.
+
+!> You should only call this function once per new baked font. Repeated calls to recreate a baked font will cause an error to occur.
 
 &nbsp;
 
