@@ -412,7 +412,7 @@ function __ScribbleClassModel(_element) constructor
         if (__padBboxL) _left   -= _paddingL; else _right  += _paddingL;
         if (__padBboxT) _top    -= _paddingT; else _bottom += _paddingT;
         if (__padBboxR) _right  += _paddingR; else _left   -= _paddingR;
-        if (__padBboxB) _bottom += _paddingB; else _bottom -= _paddingB;
+        if (__padBboxB) _bottom += _paddingB; else _top    -= _paddingB;
         
         return {
             left:   _left,
