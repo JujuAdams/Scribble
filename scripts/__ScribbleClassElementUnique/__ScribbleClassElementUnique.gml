@@ -1216,7 +1216,7 @@ function __ScribbleClassElementUnique(_string) : __ScribbleClassElementParent(_s
                         var _function = _tagStruct.__data.__function;
                         if (is_callable(_function))
                         {
-                            with(_functionScope) _function(self, _eventData, _eventPosition);
+                            with(_functionScope) _function(other, _eventData, _eventPosition);
                         }
                         else
                         {
