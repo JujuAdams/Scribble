@@ -6,7 +6,7 @@
   "name":"StringDecompose",
   "parent":{
     "name":"String Parsers",
-    "path":"folders/Test Cases/Language Support/String Parsers.yy",
+    "path":"folders/Test Cases/1000 - Language Support/String Parsers.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

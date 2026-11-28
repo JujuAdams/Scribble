@@ -11,7 +11,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Arabic",
-    "path":"folders/Test Cases/Language Support/Arabic.yy",
+    "path":"folders/Test Cases/1000 - Language Support/Arabic.yy",
   },
   "parentObjectId":null,
   "persistent":false,

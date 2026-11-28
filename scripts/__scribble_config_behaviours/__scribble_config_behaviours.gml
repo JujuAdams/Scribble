@@ -79,7 +79,7 @@
 ///////
 
 #macro SCRIBBLE_ALLOW_ARABIC      false
-#macro SCRIBBLE_ALLOW_DEVANAGARI  false
+#macro SCRIBBLE_ALLOW_DEVANAGARI  true
 #macro SCRIBBLE_ALLOW_THAI        false
 #macro SCRIBBLE_ALLOW_HEBREW      false
 

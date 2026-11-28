@@ -12,7 +12,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Chinese",
-    "path":"folders/Test Cases/Language Support/Chinese.yy",
+    "path":"folders/Test Cases/1000 - Language Support/Chinese.yy",
   },
   "parentObjectId":null,
   "persistent":false,

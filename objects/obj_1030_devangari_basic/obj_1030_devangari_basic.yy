@@ -1,17 +1,17 @@
 {
   "$GMObject":"",
-  "%Name":"obj_test_devangari_basic",
+  "%Name":"obj_1030_devangari_basic",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":8,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"obj_test_devangari_basic",
+  "name":"obj_1030_devangari_basic",
   "overriddenProperties":[],
   "parent":{
     "name":"Devanagari",
-    "path":"folders/Test Cases/Language Support/Devanagari.yy",
+    "path":"folders/Test Cases/1000 - Language Support/Devanagari.yy",
   },
   "parentObjectId":null,
   "persistent":false,

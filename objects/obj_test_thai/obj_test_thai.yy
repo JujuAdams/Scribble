@@ -10,7 +10,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Thai",
-    "path":"folders/Test Cases/Language Support/Thai.yy",
+    "path":"folders/Test Cases/1000 - Language Support/Thai.yy",
   },
   "parentObjectId":null,
   "persistent":false,
