@@ -34,10 +34,10 @@ function __scribble_font_add_sprite_common(_sprite, _spritefont, _proportional, 
     var _globalGlyphBidiMap = __ScribbleSystem().__glyphData.__bidiMap;
     
     var _scribbleState = __ScribbleSystem().__state;
-    if (_scribbleState.__defaultFont == undefined)
+    if (_scribbleState.__defaultFontName == undefined)
     {
         if (SCRIBBLE_VERBOSE) __ScribbleTrace("Setting default font to \"" + string(_spriteName) + "\"");
-        _scribbleState.__defaultFont = _spriteName;
+        _scribbleState.__defaultFontName = _spriteName;
     }
     
     var _spriteWidth  = sprite_get_width(_sprite);

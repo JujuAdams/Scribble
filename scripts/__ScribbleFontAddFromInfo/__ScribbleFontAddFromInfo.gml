@@ -21,10 +21,10 @@ function __ScribbleFontAddFromInfo(_name, _textureGroup, _textureUVs, _fontInfo,
     if (SCRIBBLE_VERBOSE) __ScribbleTrace("Adding \"", _name, "\" as standard font");
     
     var _scribbleState = __ScribbleSystem().__state;
-    if (_scribbleState.__defaultFont == undefined)
+    if (_scribbleState.__defaultFontName == undefined)
     {
         if (SCRIBBLE_VERBOSE) __ScribbleTrace("Setting default font to \"" + string(_name) + "\"");
-        _scribbleState.__defaultFont = _name;
+        _scribbleState.__defaultFontName = _name;
     }
     
     var _globalGlyphBidiMap = __ScribbleSystem().__glyphData.__bidiMap;

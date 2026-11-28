@@ -12,7 +12,7 @@ function string_height_scribble_ext(_string, _width)
     static _scribbleState = __ScribbleSystem().__state;
     
     var _font = draw_get_font();
-    _font = (not font_exists(_font))? _scribbleState.__defaultFont : font_get_name(_font);
+    _font = (not font_exists(_font))? _scribbleState.__defaultFontName : font_get_name(_font);
     
     return scribble(_string, "__draw_text_ext_scribble__").font(_font).max_size(_width).layout(SCRIBBLE_LAYOUT_WRAP).get_height();
 }

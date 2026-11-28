@@ -27,7 +27,7 @@ function __ScribbleClassElementParent(_text) constructor
     __preprocessorArrayDirty = true;
     __preprocessorBakedArray = undefined;
     
-    __startingFont   = _system.__state.__defaultFont;
+    __startingFont   = _system.__state.__defaultFontName;
     __startingHAlign = SCRIBBLE_DEFAULT_HALIGN;
     __startingVAlign = SCRIBBLE_DEFAULT_VALIGN;
     __blendColor     = __ScribbleProcessColor(SCRIBBLE_DEFAULT_COLOR);

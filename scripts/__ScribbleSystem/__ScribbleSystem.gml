@@ -187,7 +187,7 @@ function __ScribbleSystem(_calledFromInitialize = false)
         
         //Contains global state information that is shared between various features
         __state = {
-            __defaultFont: "fntScribbleFallback",
+            __defaultFontName: "fntScribbleFallback",
             
             __shaderAnimDesync:          false,
             __shaderAnimDesyncToDefault: false,
