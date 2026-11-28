@@ -1,15 +1,24 @@
 // Feather disable all
-/// @param fontName
-/// @param newName
 
-function scribble_font_duplicate(_old, _new)
+/// Makes a duplicate
+/// 
+/// @param oldFont
+/// @param newFontName
+
+function scribble_font_duplicate(_oldFont, _newFontName)
 {
-    var _oldFontData = __ScribbleGetFontData(_old);
+    if (not is_string(_newFontName))
+    {
+        __ScribbleError($"New font name must be a string (datatype was \"{typeof(_newFontName)}\"");
+    }
     
     static _fontDataMap = __ScribbleSystem().__fontDataMap;
-    if (ds_map_exists(_fontDataMap, _new)) __ScribbleError("Font \"", _new, "\" already exists");
+    if (ds_map_exists(_fontDataMap, _newFontName)) __ScribbleError($"Font \"{_newFontName}\" already exists");
     
-    var _newFontData = new __ScribbleClassFont(_new, ds_grid_width(_oldFontData.__glyphDataGrid), _oldFontData.__renderType, false, _oldFontData.__texelsValid, 0, 0);
+    var _oldFontName = __ScribbleEnsureFontName(_oldFont);
+    var _oldFontData = __ScribbleGetFontData(_oldFontName);
+    
+    var _newFontData = new __ScribbleClassFont(_newFontName, ds_grid_width(_oldFontData.__glyphDataGrid), _oldFontData.__renderType, false, _oldFontData.__texelsValid, 0, 0);
     _oldFontData.__CopyTo(_newFontData, true);
     _newFontData.__runtime = true;
 }

@@ -1,18 +1,14 @@
 // Feather disable all
+
 /// Sets the default font to use for Scribble text elements
 /// 
-/// @param fontName   The name of the default Scribble font to use, as a string
+/// @param font
 
 function scribble_font_set_default(_font)
 {
-    //Check if the default font parameter is the correct datatype
-    if (not is_string(_font))
-    {
-        __ScribbleError("The default font should be defined using its name as a string.\n(Input was an invalid datatype)");
-        return undefined;
-    }
-    
     static _scribbleState = __ScribbleSystem().__state;
-    if (SCRIBBLE_VERBOSE && (_scribbleState.__defaultFont == undefined)) __ScribbleTrace("Setting default font to \"" + string(_font) + "\"");
-    _scribbleState.__defaultFont = _font;
+    
+    var _fontName = __ScribbleEnsureFontName(_font);
+    if (SCRIBBLE_VERBOSE && (_scribbleState.__defaultFont == undefined)) __ScribbleTrace($"Setting default font to \"{_fontName}\"");
+    _scribbleState.__defaultFont = _fontName;
 }

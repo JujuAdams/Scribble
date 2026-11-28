@@ -1,7 +1,7 @@
 // Feather disable all
 
-//TODO
-//gml_pragma("MarkTagAsUsed", "scribble");
+//TODO - Check
+gml_pragma("MarkTagAsUsed", "scribble");
 
 if (SCRIBBLE_INITIALIZE_ON_BOOT)
 {

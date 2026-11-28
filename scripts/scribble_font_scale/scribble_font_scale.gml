@@ -3,8 +3,8 @@
 /// Scales a font's glyphs permanently across all future text elements
 /// 
 /// Returns: N/A (undefined)
-/// @param fontName  The target font, as a string
-/// @param scale     Scaling factor to apply
+/// @param font   Target font
+/// @param scale  Scaling factor to apply
 
 function scribble_font_scale(_font, _scale)
 {

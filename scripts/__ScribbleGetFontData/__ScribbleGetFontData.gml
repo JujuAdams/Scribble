@@ -1,12 +1,14 @@
 // Feather disable all
 
-function __ScribbleGetFontData(_name)
+function __ScribbleGetFontData(_font)
 {
     static _fontDataMap = __ScribbleSystem().__fontDataMap;
-    var _data = _fontDataMap[? _name];
+    
+    var _fontName = __ScribbleEnsureFontName(_font);
+    var _data = _fontDataMap[? _fontName];
     if (_data == undefined)
     {
-        var _string = "Font \"" + string(_name) + "\" not recognised";
+        var _string = $"Font \"{_fontName}\" not recognised";
         
         if (__ScribbleSystem().__gmMightRemoveUnusedAssets)
         {
