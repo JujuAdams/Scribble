@@ -1,6 +1,10 @@
 // Feather disable all
 
-function scribble_super_clear(_target)
+/// Clears all glyphs from a superfont.
+/// 
+/// @param superfontName
+
+function scribble_super_clear(_superfontName)
 {
-    __ScribbleGetFontData(_target).__clear();
+    __ScribbleGetFontData(_superfontName).__Clear();
 }

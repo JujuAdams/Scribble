@@ -1,14 +1,21 @@
 // Feather disable all
-/// @param target
-/// @param source
-/// @param overwrite
-/// @param glyphs
-/// @param [glyphs]...
 
-function scribble_super_glyph_copy(_target, _source, _overwrite)
+/// Copies a glyph (or range of glyphs) from the source font into the target superfont. If a
+/// particular glyph already exists in the target superfont then the `overwrite` parameter controls
+/// whether the source glyph will overwrite the existing glyph.
+/// 
+/// @param targetSuperfontName
+/// @param sourceFont
+/// @param overwrite
+/// @param glyphOrRange
+/// @param [glyphOrRange]...
+
+function scribble_super_glyph_copy(_targetSuperfontName, _sourceFont, _overwrite)
 {
-    var _targetFontData = __ScribbleGetFontData(_target);
-    var _sourceFontData = __ScribbleGetFontData(_source);
+    var _sourceFontName = __ScribbleEnsureFontName(_sourceFont);
+    
+    var _targetFontData = __ScribbleGetFontData(_targetSuperfontName);
+    var _sourceFontData = __ScribbleGetFontData(_sourceFontName);
     
     var _targetGlyphsMap      = _targetFontData.__glyphsMap;
     var _targetGlyphsDataGrid = _targetFontData.__glyphDataGrid;
@@ -51,14 +58,14 @@ function scribble_super_glyph_copy(_target, _source, _overwrite)
     ds_grid_set_region(_targetGlyphsDataGrid, 0, __SCRIBBLE_GLYPH_PROPR_FONT_HEIGHT, ds_grid_width(_targetGlyphsDataGrid), __SCRIBBLE_GLYPH_PROPR_FONT_HEIGHT, _targetFontData.__height);
 }
 
-function __ScribblePrepareSuperWorkArray(_input_array)
+function __ScribblePrepareSuperWorkArray(_inputArray)
 {
     var _outputArray = [];
     
     var _i = 0;
-    repeat(array_length(_input_array))
+    repeat(array_length(_inputArray))
     {
-        var _glyphToCopy = _input_array[_i];
+        var _glyphToCopy = _inputArray[_i];
         
         if (is_string(_glyphToCopy))
         {

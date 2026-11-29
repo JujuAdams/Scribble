@@ -1,10 +1,16 @@
 // Feather disable all
-function scribble_super_glyph_delete(_target)
+
+/// Deletes a glyph (or range of glyphs) from a superfont.
+/// 
+/// @param superfontName
+/// @param glyphOrRange
+/// @param [glyphOrRange...]
+
+function scribble_super_glyph_delete(_superfontName)
 {
     static _fontDataMap = __ScribbleSystem().__fontDataMap;
-    var _fontData = _fontDataMap[? _target];
-    if (_fontData == undefined) __ScribbleError("Font \"", _fontData, "\" not found");
     
+    var _fontData = __ScribbleGetFontData(_superfontName);
     var _glyphs_map = _fontData.__glyphsMap;
     
     //Copy arguments into an array

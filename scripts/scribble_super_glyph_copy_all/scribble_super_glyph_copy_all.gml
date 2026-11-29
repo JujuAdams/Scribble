@@ -1,12 +1,19 @@
 // Feather disable all
-/// @param targetFontName
-/// @param sourceFontName
+
+/// Copies all glyphs from the source font into the target superfont. If a particular glyph already
+/// exists in the target superfont then the `overwrite` parameter controls whether the source glyph
+/// will overwrite the existing glyph.
+/// 
+/// @param targetSuperfontName
+/// @param sourceFont
 /// @param overwrite
 
-function scribble_super_glyph_copy_all(_target, _source, _overwrite)
+function scribble_super_glyph_copy_all(_targetSuperfontName, _sourceFont, _overwrite)
 {
-    var _targetFontData = __ScribbleGetFontData(_target);
-    var _sourceFontData = __ScribbleGetFontData(_source);
+    var _sourceFontName = __ScribbleEnsureFontName(_sourceFont);
+    
+    var _targetFontData = __ScribbleGetFontData(_targetSuperfontName);
+    var _sourceFontData = __ScribbleGetFontData(_sourceFontName);
     
     var _sourceGlyphsMap      = _sourceFontData.__glyphsMap;
     var _sourceGlyphsDataGrid = _sourceFontData.__glyphDataGrid;

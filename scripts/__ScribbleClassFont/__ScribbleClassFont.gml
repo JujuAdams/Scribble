@@ -111,7 +111,7 @@ function __ScribbleClassFont(_name, _glyphCount, _renderType, _fromBundle, _texe
         }
     }
     
-    static __clear = function()
+    static __Clear = function()
     {
         if (not __superfont) __ScribbleError("Cannot clear non-superfont fonts");
         
