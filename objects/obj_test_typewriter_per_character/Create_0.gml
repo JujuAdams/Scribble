@@ -21,7 +21,7 @@ element = scribble_unique("123456789")
 })
 .typist_start();
 
-scribble_typists_add_event("sdm", function(_element, _parameters)
+scribble_add_typist_event("sdm", function(_element, _parameters)
 {
     show_debug_message(_parameters);
 });

@@ -6,7 +6,7 @@ element = scribble_unique(_string)
 .layout_wrap()
 .typist_options({speed: 0.02, smoothness: 1});
 
-scribble_typists_add_event("sdm", function(_element, _parameters)
+scribble_add_typist_event("sdm", function(_element, _parameters)
 {
     show_debug_message($"{current_time}    {_parameters}");
 });

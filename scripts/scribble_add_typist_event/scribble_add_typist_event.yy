@@ -1,9 +1,9 @@
 {
   "$GMScript":"v1",
-  "%Name":"scribble_typists_add_event",
+  "%Name":"scribble_add_typist_event",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"scribble_typists_add_event",
+  "name":"scribble_add_typist_event",
   "parent":{
     "name":"Miscellaneous",
     "path":"folders/Scribble/Miscellaneous.yy",

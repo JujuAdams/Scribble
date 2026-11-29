@@ -1,7 +1,7 @@
 // Feather disable all
 
-/// Defines an event - a function that can be executed (with parameters) by an in-line command tag.
-/// The function will be executed with the following parameters:
+/// Defines an event, command tag that executes a function when typed out by a text element. The
+/// function will be executed with the following parameters:
 /// 
 /// argument0 = Scribble text element that's executing the event
 /// argument1 = Event data as found in the command tag. This is an array of strings
@@ -10,7 +10,7 @@
 /// @param name              Name of the new formatting tag to add e.g. portrait adds the tag [portrait] for use
 /// @param function/method   Function or method to execute
 
-function scribble_typists_add_event(_name, _function)
+function scribble_add_typist_event(_name, _function)
 {
     if (not is_string(_name))
     {
