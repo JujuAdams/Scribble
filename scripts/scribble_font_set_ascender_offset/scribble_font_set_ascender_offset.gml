@@ -6,11 +6,11 @@
 /// N.B. This function will **not** adjust the line height, underline, strike-througb or glyphs
 ///      positions. Please use `scribble_glyph_set()` to do that.
 /// 
-/// Returns: N/A (undefined)
-/// @param fontName  The target font, as a string
-/// @param value     Value to set
+/// @param font
+/// @param value
 
 function scribble_font_set_ascender_offset(_font, _value)
 {
-    __ScribbleGetFontData(_font).__ascenderOffset = _value;
+    var _fontName = __ScribbleEnsureFontName(_font);
+    __ScribbleGetFontData(_fontName).__ascenderOffset = _value;
 }

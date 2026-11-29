@@ -1,10 +1,15 @@
 // Feather disable all
-/// @param fontName
+
+/// Returns an array of glyph ranges. Each range itself is an array giving the minimum and maximum
+/// codepoints in that range.
+/// 
+/// @param font
 /// @param [hex=false]
 
-function scribble_font_get_glyph_ranges(_name, _hex = false)
+function scribble_font_get_glyph_ranges(_font, _hex = false)
 {
-    var _fontData = __ScribbleGetFontData(_name);
+    var _fontName = __ScribbleEnsureFontName(_font);
+    var _fontData = __ScribbleGetFontData(_fontName);
     
     var _keysArray = ds_map_keys_to_array(_fontData.__glyphsMap);
     array_sort(_keysArray, true);

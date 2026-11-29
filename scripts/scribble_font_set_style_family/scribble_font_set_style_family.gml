@@ -1,34 +1,39 @@
 // Feather disable all
-/// Associates four fonts together for use with [r] [b] [i] [bi] font tags
-/// Use <undefined> for any style you don't want to set a font for
+
+/// Associates four fonts together for use with [r] [b] [i] [bi] font tags. Use `undefined` for
+/// any style you don't want to set a font for.
 /// 
-/// @param regularFont     Name of font to use for the regular style
-/// @param boldFont        Name of font to use for the bold style
-/// @param italicFont      Name of font to use for the italic style
-/// @param boldItalicFont  Name of font to use for the bold-italic style
+/// @param regularFont
+/// @param boldFont
+/// @param italicFont
+/// @param boldItalicFont
 
 function scribble_font_set_style_family(_rFont, _bFont, _iFont, _biFont)
 {
-    var _fontNames = array_create(4, undefined);
-    _fontNames[@ 0] = is_string(_rFont )? _rFont  : undefined;
-    _fontNames[@ 1] = is_string(_bFont )? _bFont  : undefined;
-    _fontNames[@ 2] = is_string(_iFont )? _iFont  : undefined;
-    _fontNames[@ 3] = is_string(_biFont)? _biFont : undefined;
+    var _fontNamesArray = array_create(4, undefined);
+    _fontNamesArray[@ 0] = (_rFont  == undefined)? undefined : __ScribbleEnsureFontName(_rFont );
+    _fontNamesArray[@ 1] = (_bFont  == undefined)? undefined : __ScribbleEnsureFontName(_bFont );
+    _fontNamesArray[@ 2] = (_iFont  == undefined)? undefined : __ScribbleEnsureFontName(_iFont );
+    _fontNamesArray[@ 3] = (_biFont == undefined)? undefined : __ScribbleEnsureFontName(_biFont);
     
     static _fontDataMap = __ScribbleSystem().__fontDataMap;
     
     var _i = 0;
     repeat(4)
     {
-        var _struct = _fontDataMap[? _fontNames[_i]];
-        if (is_struct(_struct))
+        var _fontName = _fontNamesArray[_i];
+        if (_fontName != undefined)
         {
-            with(_struct)
+            var _struct = _fontDataMap[? _fontName];
+            if (is_struct(_struct))
             {
-                __styleRegular    = _fontNames[0];
-                __styleBold       = _fontNames[1];
-                __styleItalic     = _fontNames[2];
-                __styleBoldItalic = _fontNames[3];
+                with(_struct)
+                {
+                    __styleRegular    = _fontNamesArray[0];
+                    __styleBold       = _fontNamesArray[1];
+                    __styleItalic     = _fontNamesArray[2];
+                    __styleBoldItalic = _fontNamesArray[3];
+                }
             }
         }
         

@@ -11,14 +11,18 @@
 /// @param oldFontName
 /// @param newFontName
 
-function scribble_font_rename(_oldFont, _newFontName)
+function scribble_font_rename(_oldFontName, _newFontName)
 {
+    if (not is_string(_oldFontName))
+    {
+        __ScribbleError($"Old font name must be a string (datatype was \"{typeof(_oldFontName)}\"");
+    }
+    
     if (not is_string(_newFontName))
     {
         __ScribbleError($"New font name must be a string (datatype was \"{typeof(_newFontName)}\"");
     }
     
-    var _oldFontName = __ScribbleEnsureFontName(_oldFont);
     var _data = __ScribbleGetFontData(_oldFontName);
     
     static _fontDataMap = __ScribbleSystem().__fontDataMap;

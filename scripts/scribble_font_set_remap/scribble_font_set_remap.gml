@@ -22,13 +22,14 @@
 
 function scribble_font_set_remap(_originalFont, _remapFont)
 {
-    //FIXME - Allow this function to take references as an input
+    var _originalFontName = __ScribbleEnsureFontName(_originalFont);
+    var _remapFontName = (_remapFontName == undefined)? undefined : __ScribbleEnsureFontName(_remapFont);
     
-    with(__ScribbleGetFontData(_originalFont))
+    with(__ScribbleGetFontData(_originalFontName))
     {
-        if (__remap != _remapFont)
+        if (__remap != _remapFontName)
         {
-            __remap = _remapFont;
+            __remap = _remapFontName;
             scribble_refresh_everything();
         }
     }

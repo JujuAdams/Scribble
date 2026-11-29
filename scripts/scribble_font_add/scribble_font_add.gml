@@ -1,6 +1,6 @@
 // Feather disable all
 
-/// @param name
+/// @param fontName
 /// @param path
 /// @param size
 /// @param [SDF=false]
